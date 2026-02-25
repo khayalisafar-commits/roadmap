@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineer Learning Map</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0f0f13;
+    color: #e2e8f0;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0f0f13 0%, #1a1a2e 50%, #16213e 100%);
+    border-bottom: 1px solid #2d2d3d;
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(99,102,241,0.15);
+    border: 1px solid rgba(99,102,241,0.4);
+    color: #a5b4fc;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 17px;
+    color: #94a3b8;
+    max-width: 560px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: #a5b4fc;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 50px 30px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 24px;
+  }
+
+  /* CARD */
+  .card {
+    background: #16161f;
+    border: 1px solid #2a2a3a;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .card-header {
+    padding: 20px 22px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid #2a2a3a;
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f1f5f9;
+    line-height: 1.2;
+  }
+  .card-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  .card-body {
+    padding: 16px 22px 20px;
+  }
+
+  /* TOPIC ITEMS */
+  .topic {
+    margin-bottom: 10px;
+  }
+  .topic-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+  }
+  .topic-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tag {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e1e2e;
+    color: #94a3b8;
+    border: 1px solid #2a2a3a;
+    white-space: nowrap;
+  }
+
+  /* COLOR THEMES */
+  .theme-violet .card-header { border-top: 3px solid #7c3aed; }
+  .theme-violet .card-icon { background: rgba(124,58,237,0.15); }
+  .theme-violet .card-count { background: rgba(124,58,237,0.15); color: #a78bfa; }
+  .theme-violet .topic-name { color: #c4b5fd; }
+  .theme-violet:hover { border-color: #7c3aed; }
+
+  .theme-blue .card-header { border-top: 3px solid #2563eb; }
+  .theme-blue .card-icon { background: rgba(37,99,235,0.15); }
+  .theme-blue .card-count { background: rgba(37,99,235,0.15); color: #93c5fd; }
+  .theme-blue .topic-name { color: #93c5fd; }
+  .theme-blue:hover { border-color: #2563eb; }
+
+  .theme-green .card-header { border-top: 3px solid #16a34a; }
+  .theme-green .card-icon { background: rgba(22,163,74,0.15); }
+  .theme-green .card-count { background: rgba(22,163,74,0.15); color: #86efac; }
+  .theme-green .topic-name { color: #86efac; }
+  .theme-green:hover { border-color: #16a34a; }
+
+  .theme-orange .card-header { border-top: 3px solid #ea580c; }
+  .theme-orange .card-icon { background: rgba(234,88,12,0.15); }
+  .theme-orange .card-count { background: rgba(234,88,12,0.15); color: #fdba74; }
+  .theme-orange .topic-name { color: #fdba74; }
+  .theme-orange:hover { border-color: #ea580c; }
+
+  .theme-cyan .card-header { border-top: 3px solid #0891b2; }
+  .theme-cyan .card-icon { background: rgba(8,145,178,0.15); }
+  .theme-cyan .card-count { background: rgba(8,145,178,0.15); color: #67e8f9; }
+  .theme-cyan .topic-name { color: #67e8f9; }
+  .theme-cyan:hover { border-color: #0891b2; }
+
+  .theme-pink .card-header { border-top: 3px solid #db2777; }
+  .theme-pink .card-icon { background: rgba(219,39,119,0.15); }
+  .theme-pink .card-count { background: rgba(219,39,119,0.15); color: #f9a8d4; }
+  .theme-pink .topic-name { color: #f9a8d4; }
+  .theme-pink:hover { border-color: #db2777; }
+
+  .theme-yellow .card-header { border-top: 3px solid #ca8a04; }
+  .theme-yellow .card-icon { background: rgba(202,138,4,0.15); }
+  .theme-yellow .card-count { background: rgba(202,138,4,0.15); color: #fde047; }
+  .theme-yellow .topic-name { color: #fde047; }
+  .theme-yellow:hover { border-color: #ca8a04; }
+
+  .theme-red .card-header { border-top: 3px solid #dc2626; }
+  .theme-red .card-icon { background: rgba(220,38,38,0.15); }
+  .theme-red .card-count { background: rgba(220,38,38,0.15); color: #fca5a5; }
+  .theme-red .topic-name { color: #fca5a5; }
+  .theme-red:hover { border-color: #dc2626; }
+
+  .theme-teal .card-header { border-top: 3px solid #0d9488; }
+  .theme-teal .card-icon { background: rgba(13,148,136,0.15); }
+  .theme-teal .card-count { background: rgba(13,148,136,0.15); color: #5eead4; }
+  .theme-teal .topic-name { color: #5eead4; }
+  .theme-teal:hover { border-color: #0d9488; }
+
+  .theme-indigo .card-header { border-top: 3px solid #4338ca; }
+  .theme-indigo .card-icon { background: rgba(67,56,202,0.15); }
+  .theme-indigo .card-count { background: rgba(67,56,202,0.15); color: #a5b4fc; }
+  .theme-indigo .topic-name { color: #a5b4fc; }
+  .theme-indigo:hover { border-color: #4338ca; }
+
+  .theme-lime .card-header { border-top: 3px solid #65a30d; }
+  .theme-lime .card-icon { background: rgba(101,163,13,0.15); }
+  .theme-lime .card-count { background: rgba(101,163,13,0.15); color: #bef264; }
+  .theme-lime .topic-name { color: #bef264; }
+  .theme-lime:hover { border-color: #65a30d; }
+
+  .theme-rose .card-header { border-top: 3px solid #e11d48; }
+  .theme-rose .card-icon { background: rgba(225,29,72,0.15); }
+  .theme-rose .card-count { background: rgba(225,29,72,0.15); color: #fda4af; }
+  .theme-rose .topic-name { color: #fda4af; }
+  .theme-rose:hover { border-color: #e11d48; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    color: #475569;
+    font-size: 13px;
+    border-top: 1px solid #1e1e2e;
+  }
+  .footer span { color: #6366f1; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Complete Learning Map</div>
+  <h1>AI Engineer Roadmap</h1>
+  <p>Every subject, every topic — one complete reference for a modern AI + Backend + DevOps engineer.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Domains</div></div>
+    <div class="stat"><div class="stat-num">80+</div><div class="stat-label">Subjects</div></div>
+    <div class="stat"><div class="stat-num">400+</div><div class="stat-label">Topics</div></div>
+  </div>
+</div>
+
+<div class="container">
+<div class="grid">
+
+  <!-- 1. AI & LLM -->
+  <div class="card theme-violet">
+    <div class="card-header">
+      <div class="card-icon">🤖</div>
+      <div class="card-title">AI & LLM Ecosystem</div>
+      <div class="card-count">11 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">LangChain</div><div class="topic-tags"><span class="tag">Chains</span><span class="tag">Agents</span><span class="tag">Tools</span><span class="tag">Memory</span><span class="tag">Callbacks</span><span class="tag">Document Loaders</span><span class="tag">Text Splitters</span><span class="tag">Output Parsers</span><span class="tag">LCEL</span></div></div>
+      <div class="topic"><div class="topic-name">LangGraph</div><div class="topic-tags"><span class="tag">Stateful Graphs</span><span class="tag">Nodes & Edges</span><span class="tag">Conditional Routing</span><span class="tag">Checkpointers</span><span class="tag">Multi-Agent</span><span class="tag">Human-in-the-loop</span></div></div>
+      <div class="topic"><div class="topic-name">LlamaIndex</div><div class="topic-tags"><span class="tag">Data Connectors</span><span class="tag">Query Engines</span><span class="tag">Index Types</span><span class="tag">Response Synthesizers</span><span class="tag">Routers</span></div></div>
+      <div class="topic"><div class="topic-name">RAG</div><div class="topic-tags"><span class="tag">Naive RAG</span><span class="tag">Advanced RAG</span><span class="tag">Hybrid Search</span><span class="tag">Reranking</span><span class="tag">Chunking</span><span class="tag">Metadata Filtering</span><span class="tag">Multi-Query</span></div></div>
+      <div class="topic"><div class="topic-name">Agentic AI</div><div class="topic-tags"><span class="tag">ReAct Pattern</span><span class="tag">Tool Calling</span><span class="tag">Planning</span><span class="tag">Reflection</span><span class="tag">Agent Loops</span><span class="tag">Short/Long Memory</span></div></div>
+      <div class="topic"><div class="topic-name">Prompt Engineering</div><div class="topic-tags"><span class="tag">Zero-Shot</span><span class="tag">Few-Shot</span><span class="tag">Chain-of-Thought</span><span class="tag">Tree-of-Thought</span><span class="tag">Structured Output</span><span class="tag">System Prompts</span></div></div>
+      <div class="topic"><div class="topic-name">Vector Databases</div><div class="topic-tags"><span class="tag">Embeddings</span><span class="tag">Similarity Search</span><span class="tag">FAISS</span><span class="tag">ChromaDB</span><span class="tag">Pinecone</span><span class="tag">Weaviate</span><span class="tag">Qdrant</span></div></div>
+      <div class="topic"><div class="topic-name">LLM APIs</div><div class="topic-tags"><span class="tag">OpenAI</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Groq</span><span class="tag">Streaming</span><span class="tag">Function Calling</span><span class="tag">Structured Outputs</span></div></div>
+      <div class="topic"><div class="topic-name">HuggingFace</div><div class="topic-tags"><span class="tag">Model Hub</span><span class="tag">Pipelines</span><span class="tag">Transformers</span><span class="tag">Tokenizers</span><span class="tag">Inference API</span><span class="tag">PEFT</span><span class="tag">LoRA</span></div></div>
+      <div class="topic"><div class="topic-name">Multi-Agent Frameworks</div><div class="topic-tags"><span class="tag">CrewAI</span><span class="tag">AutoGen</span><span class="tag">Roles</span><span class="tag">Task Delegation</span><span class="tag">Agent Communication</span></div></div>
+      <div class="topic"><div class="topic-name">Evaluation</div><div class="topic-tags"><span class="tag">RAGAS</span><span class="tag">LangSmith</span><span class="tag">Tracing</span><span class="tag">Hallucination Detection</span><span class="tag">Relevance Scoring</span></div></div>
+    </div>
+  </div>
+
+  <!-- 2. Automation -->
+  <div class="card theme-orange">
+    <div class="card-header">
+      <div class="card-icon">🔧</div>
+      <div class="card-title">Automation & Workflow</div>
+      <div class="card-count">7 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">N8N</div><div class="topic-tags"><span class="tag">Self-Hosting w/ Docker</span><span class="tag">Nodes & Triggers</span><span class="tag">Webhooks</span><span class="tag">HTTP Request Node</span><span class="tag">Credentials</span><span class="tag">Error Handling</span><span class="tag">Custom JS</span><span class="tag">AI Pipelines</span></div></div>
+      <div class="topic"><div class="topic-name">Make / Zapier</div><div class="topic-tags"><span class="tag">Trigger-Action Model</span><span class="tag">Multi-step Flows</span><span class="tag">Filters</span><span class="tag">Iterators</span><span class="tag">Aggregators</span><span class="tag">API Connections</span></div></div>
+      <div class="topic"><div class="topic-name">Python Automation</div><div class="topic-tags"><span class="tag">os / shutil / pathlib</span><span class="tag">schedule</span><span class="tag">subprocess</span><span class="tag">watchdog</span><span class="tag">smtplib</span><span class="tag">openpyxl</span><span class="tag">PDF manipulation</span></div></div>
+      <div class="topic"><div class="topic-name">Browser Automation</div><div class="topic-tags"><span class="tag">Selenium</span><span class="tag">Playwright</span><span class="tag">WebDriver</span><span class="tag">Locators & Waits</span><span class="tag">Screenshots</span><span class="tag">Scraping</span></div></div>
+      <div class="topic"><div class="topic-name">Apache Airflow</div><div class="topic-tags"><span class="tag">DAGs</span><span class="tag">Operators</span><span class="tag">Sensors</span><span class="tag">Hooks</span><span class="tag">XComs</span><span class="tag">Task Dependencies</span><span class="tag">Scheduling</span></div></div>
+      <div class="topic"><div class="topic-name">Celery</div><div class="topic-tags"><span class="tag">@app.task / @shared_task</span><span class="tag">.delay() / .apply_async()</span><span class="tag">chain() group() chord()</span><span class="tag">Celery Beat</span><span class="tag">Periodic Tasks</span><span class="tag">Retries & Backoff</span><span class="tag">Multiple Queues</span><span class="tag">Flower Monitoring</span><span class="tag">django-celery-beat</span><span class="tag">Idempotent Tasks</span></div></div>
+      <div class="topic"><div class="topic-name">Cron Jobs</div><div class="topic-tags"><span class="tag">Crontab Syntax</span><span class="tag">Scheduling Scripts</span><span class="tag">Linux Cron</span></div></div>
+    </div>
+  </div>
+
+  <!-- 3. Python Backend -->
+  <div class="card theme-blue">
+    <div class="card-header">
+      <div class="card-icon">🐍</div>
+      <div class="card-title">Python Backend</div>
+      <div class="card-count">8 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">Python Core (Advanced)</div><div class="topic-tags"><span class="tag">Decorators</span><span class="tag">Generators</span><span class="tag">Context Managers</span><span class="tag">async/await</span><span class="tag">Threading vs Multiprocessing</span><span class="tag">Type Hints</span><span class="tag">Dataclasses</span><span class="tag">Pydantic</span><span class="tag">Metaclasses</span></div></div>
+      <div class="topic"><div class="topic-name">Django</div><div class="topic-tags"><span class="tag">MVT Architecture</span><span class="tag">Models</span><span class="tag">Views</span><span class="tag">Templates</span><span class="tag">Admin Panel</span><span class="tag">Forms</span><span class="tag">Middleware</span><span class="tag">Signals</span><span class="tag">Management Commands</span></div></div>
+      <div class="topic"><div class="topic-name">Django REST Framework</div><div class="topic-tags"><span class="tag">Serializers</span><span class="tag">ViewSets</span><span class="tag">Routers</span><span class="tag">JWT/Token Auth</span><span class="tag">Permissions</span><span class="tag">Pagination</span><span class="tag">Filtering</span><span class="tag">Throttling</span></div></div>
+      <div class="topic"><div class="topic-name">FastAPI</div><div class="topic-tags"><span class="tag">Path Operations</span><span class="tag">Request/Response Models</span><span class="tag">Dependency Injection</span><span class="tag">Background Tasks</span><span class="tag">Middleware</span><span class="tag">OpenAPI Docs</span><span class="tag">Async Support</span></div></div>
+      <div class="topic"><div class="topic-name">Flask</div><div class="topic-tags"><span class="tag">Blueprints</span><span class="tag">App Factory</span><span class="tag">Flask-SQLAlchemy</span><span class="tag">Flask-Login</span><span class="tag">Flask-RESTful</span></div></div>
+      <div class="topic"><div class="topic-name">WebSockets</div><div class="topic-tags"><span class="tag">Django Channels</span><span class="tag">ASGI</span><span class="tag">Consumers</span><span class="tag">Channel Layers</span><span class="tag">FastAPI WebSockets</span><span class="tag">Real-time Patterns</span></div></div>
+      <div class="topic"><div class="topic-name">Django ORM</div><div class="topic-tags"><span class="tag">Queries</span><span class="tag">Annotations</span><span class="tag">Aggregations</span><span class="tag">select_related</span><span class="tag">prefetch_related</span></div></div>
+      <div class="topic"><div class="topic-name">SQLAlchemy</div><div class="topic-tags"><span class="tag">Core vs ORM</span><span class="tag">Sessions</span><span class="tag">Relationships</span><span class="tag">Alembic Migrations</span></div></div>
+    </div>
+  </div>
+
+  <!-- 4. Frontend -->
+  <div class="card theme-cyan">
+    <div class="card-header">
+      <div class="card-icon">⚛️</div>
+      <div class="card-title">Frontend</div>
+      <div class="card-count">7 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">React.js</div><div class="topic-tags"><span class="tag">JSX</span><span class="tag">Components & Props</span><span class="tag">useState</span><span class="tag">useEffect</span><span class="tag">useContext</span><span class="tag">useRef</span><span class="tag">useMemo</span><span class="tag">useCallback</span><span class="tag">React Router</span><span class="tag">Component Lifecycle</span></div></div>
+      <div class="topic"><div class="topic-name">Next.js</div><div class="topic-tags"><span class="tag">File-based Routing</span><span class="tag">SSR vs SSG vs ISR</span><span class="tag">API Routes</span><span class="tag">Server Components</span><span class="tag">App Router</span><span class="tag">Image Optimization</span><span class="tag">Middleware</span></div></div>
+      <div class="topic"><div class="topic-name">TypeScript Basics</div><div class="topic-tags"><span class="tag">Types & Interfaces</span><span class="tag">Generics</span><span class="tag">Enums</span><span class="tag">Type Narrowing</span><span class="tag">Utility Types</span></div></div>
+      <div class="topic"><div class="topic-name">State Management</div><div class="topic-tags"><span class="tag">Redux Toolkit</span><span class="tag">Zustand</span><span class="tag">Context API</span></div></div>
+      <div class="topic"><div class="topic-name">REST & WebSocket Client</div><div class="topic-tags"><span class="tag">fetch API</span><span class="tag">Axios</span><span class="tag">socket.io Client</span><span class="tag">Real-time Events</span></div></div>
+      <div class="topic"><div class="topic-name">Tailwind CSS</div><div class="topic-tags"><span class="tag">Utility Classes</span><span class="tag">Responsive Design</span><span class="tag">Dark Mode</span><span class="tag">Component Patterns</span></div></div>
+      <div class="topic"><div class="topic-name">Build Tools</div><div class="topic-tags"><span class="tag">Vite</span><span class="tag">Webpack Basics</span><span class="tag">npm / yarn / pnpm</span></div></div>
+    </div>
+  </div>
+
+  <!-- 5. Databases -->
+  <div class="card theme-green">
+    <div class="card-header">
+      <div class="card-icon">🗄️</div>
+      <div class="card-title">Databases</div>
+      <div class="card-count">7 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">PostgreSQL</div><div class="topic-tags"><span class="tag">Tables & Joins</span><span class="tag">Indexes</span><span class="tag">Transactions</span><span class="tag">Views</span><span class="tag">Stored Procedures</span><span class="tag">JSONB</span><span class="tag">Full-Text Search</span><span class="tag">pg_vector</span></div></div>
+      <div class="topic"><div class="topic-name">MySQL</div><div class="topic-tags"><span class="tag">CRUD</span><span class="tag">Indexing</span><span class="tag">Relationships</span><span class="tag">Replication Basics</span></div></div>
+      <div class="topic"><div class="topic-name">MongoDB</div><div class="topic-tags"><span class="tag">Documents & Collections</span><span class="tag">BSON</span><span class="tag">Aggregation Pipeline</span><span class="tag">Indexes</span><span class="tag">Atlas</span></div></div>
+      <div class="topic"><div class="topic-name">Redis</div><div class="topic-tags"><span class="tag">Strings, Hashes, Lists</span><span class="tag">Sets & Sorted Sets</span><span class="tag">Pub/Sub</span><span class="tag">TTL</span><span class="tag">Cache & Session Store</span><span class="tag">Celery Broker</span></div></div>
+      <div class="topic"><div class="topic-name">SQLite</div><div class="topic-tags"><span class="tag">Lightweight Use Cases</span><span class="tag">Embedded Databases</span></div></div>
+      <div class="topic"><div class="topic-name">Vector Databases</div><div class="topic-tags"><span class="tag">Index Creation</span><span class="tag">Upsert</span><span class="tag">Query with Filters</span><span class="tag">Namespaces</span><span class="tag">Hybrid Search</span></div></div>
+      <div class="topic"><div class="topic-name">Data Warehousing</div><div class="topic-tags"><span class="tag">BigQuery</span><span class="tag">Snowflake</span><span class="tag">Redshift</span><span class="tag">Star Schema</span><span class="tag">Fact/Dimension Tables</span><span class="tag">SCD</span></div></div>
+    </div>
+  </div>
+
+  <!-- 6. Cloud -->
+  <div class="card theme-indigo">
+    <div class="card-header">
+      <div class="card-icon">☁️</div>
+      <div class="card-title">Cloud Platforms</div>
+      <div class="card-count">4 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">AWS</div><div class="topic-tags"><span class="tag">EC2</span><span class="tag">S3 (Buckets, Presigned URLs)</span><span class="tag">RDS</span><span class="tag">Lambda</span><span class="tag">IAM (Users, Roles, Policies)</span><span class="tag">VPC Basics</span><span class="tag">CloudWatch</span><span class="tag">Elastic Beanstalk</span><span class="tag">ECR</span><span class="tag">ECS Basics</span></div></div>
+      <div class="topic"><div class="topic-name">Azure</div><div class="topic-tags"><span class="tag">Virtual Machines</span><span class="tag">Blob Storage</span><span class="tag">Azure Functions</span><span class="tag">Container Apps</span><span class="tag">Azure OpenAI Service</span><span class="tag">AKS</span><span class="tag">Azure DevOps</span><span class="tag">App Service</span></div></div>
+      <div class="topic"><div class="topic-name">GCP Basics</div><div class="topic-tags"><span class="tag">Cloud Run</span><span class="tag">Cloud Storage</span><span class="tag">BigQuery Basics</span><span class="tag">Vertex AI Basics</span></div></div>
+      <div class="topic"><div class="topic-name">Serverless</div><div class="topic-tags"><span class="tag">Function Triggers</span><span class="tag">Cold Starts</span><span class="tag">Stateless Design</span><span class="tag">Event-Driven Architecture</span></div></div>
+    </div>
+  </div>
+
+  <!-- 7. Docker -->
+  <div class="card theme-blue">
+    <div class="card-header">
+      <div class="card-icon">🐳</div>
+      <div class="card-title">Docker</div>
+      <div class="card-count">8 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">Installation</div><div class="topic-tags"><span class="tag">Linux</span><span class="tag">Mac</span><span class="tag">Windows</span><span class="tag">Docker Desktop</span></div></div>
+      <div class="topic"><div class="topic-name">Dockerfile</div><div class="topic-tags"><span class="tag">FROM</span><span class="tag">RUN</span><span class="tag">COPY</span><span class="tag">EXPOSE</span><span class="tag">CMD</span><span class="tag">ENTRYPOINT</span><span class="tag">ARG</span><span class="tag">ENV</span><span class="tag">Multi-stage Builds</span></div></div>
+      <div class="topic"><div class="topic-name">Images</div><div class="topic-tags"><span class="tag">Build & Tag</span><span class="tag">Push to Registry</span><span class="tag">Layer Caching</span><span class="tag">Image Optimization</span></div></div>
+      <div class="topic"><div class="topic-name">Volumes</div><div class="topic-tags"><span class="tag">Bind Mounts</span><span class="tag">Named Volumes</span><span class="tag">tmpfs</span></div></div>
+      <div class="topic"><div class="topic-name">Networking</div><div class="topic-tags"><span class="tag">Bridge</span><span class="tag">Host</span><span class="tag">Overlay</span><span class="tag">Container DNS</span></div></div>
+      <div class="topic"><div class="topic-name">Docker Compose</div><div class="topic-tags"><span class="tag">Services</span><span class="tag">Networks</span><span class="tag">Volumes</span><span class="tag">depends_on</span><span class="tag">.env Files</span><span class="tag">Scaling</span></div></div>
+      <div class="topic"><div class="topic-name">Container Registries</div><div class="topic-tags"><span class="tag">Docker Hub</span><span class="tag">AWS ECR</span><span class="tag">GitHub Container Registry</span></div></div>
+      <div class="topic"><div class="topic-name">Environment & Secrets</div><div class="topic-tags"><span class="tag">Environment Variables</span><span class="tag">.env Files</span><span class="tag">Docker Secrets</span></div></div>
+    </div>
+  </div>
+
+  <!-- 8. Kubernetes -->
+  <div class="card theme-cyan">
+    <div class="card-header">
+      <div class="card-icon">☸️</div>
+      <div class="card-title">Kubernetes</div>
+      <div class="card-count">15 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">Architecture</div><div class="topic-tags"><span class="tag">Control Plane</span><span class="tag">API Server</span><span class="tag">etcd</span><span class="tag">Scheduler</span><span class="tag">Controller Manager</span><span class="tag">Worker Nodes</span><span class="tag">kubelet</span><span class="tag">kube-proxy</span></div></div>
+      <div class="topic"><div class="topic-name">kubectl</div><div class="topic-tags"><span class="tag">get / describe / apply / delete</span><span class="tag">logs / exec</span><span class="tag">port-forward</span><span class="tag">kubeconfig & Contexts</span></div></div>
+      <div class="topic"><div class="topic-name">Core Objects</div><div class="topic-tags"><span class="tag">Pod</span><span class="tag">Deployment</span><span class="tag">ReplicaSet</span><span class="tag">StatefulSet</span><span class="tag">DaemonSet</span><span class="tag">Job</span><span class="tag">CronJob</span></div></div>
+      <div class="topic"><div class="topic-name">Services & Networking</div><div class="topic-tags"><span class="tag">ClusterIP</span><span class="tag">NodePort</span><span class="tag">LoadBalancer</span><span class="tag">Ingress (Nginx/Traefik)</span><span class="tag">TLS Termination</span></div></div>
+      <div class="topic"><div class="topic-name">Configuration</div><div class="topic-tags"><span class="tag">ConfigMap</span><span class="tag">Secrets</span><span class="tag">Env Vars from Config</span></div></div>
+      <div class="topic"><div class="topic-name">Storage</div><div class="topic-tags"><span class="tag">PersistentVolume (PV)</span><span class="tag">PersistentVolumeClaim (PVC)</span><span class="tag">StorageClass</span><span class="tag">Dynamic Provisioning</span></div></div>
+      <div class="topic"><div class="topic-name">Scaling</div><div class="topic-tags"><span class="tag">HPA</span><span class="tag">VPA</span><span class="tag">Cluster Autoscaler</span></div></div>
+      <div class="topic"><div class="topic-name">Resource Management</div><div class="topic-tags"><span class="tag">Requests vs Limits</span><span class="tag">QoS Classes</span><span class="tag">LimitRange</span><span class="tag">ResourceQuota</span></div></div>
+      <div class="topic"><div class="topic-name">Health Checks</div><div class="topic-tags"><span class="tag">Liveness Probe</span><span class="tag">Readiness Probe</span><span class="tag">Startup Probe</span></div></div>
+      <div class="topic"><div class="topic-name">RBAC</div><div class="topic-tags"><span class="tag">ServiceAccounts</span><span class="tag">Roles & ClusterRoles</span><span class="tag">RoleBindings</span></div></div>
+      <div class="topic"><div class="topic-name">Helm</div><div class="topic-tags"><span class="tag">Chart Structure</span><span class="tag">values.yaml</span><span class="tag">Templating</span><span class="tag">Install/Upgrade/Rollback</span><span class="tag">Custom Charts</span><span class="tag">Helmfile</span></div></div>
+      <div class="topic"><div class="topic-name">Monitoring & Logging</div><div class="topic-tags"><span class="tag">kubectl logs / stern</span><span class="tag">Prometheus + Grafana</span><span class="tag">metrics-server</span><span class="tag">ELK / EFK Stack</span></div></div>
+      <div class="topic"><div class="topic-name">K8s on Cloud</div><div class="topic-tags"><span class="tag">EKS (AWS)</span><span class="tag">AKS (Azure)</span><span class="tag">GKE (GCP)</span><span class="tag">Node Groups</span></div></div>
+      <div class="topic"><div class="topic-name">Local Dev</div><div class="topic-tags"><span class="tag">Minikube</span><span class="tag">Kind</span><span class="tag">K3s</span><span class="tag">Docker Desktop K8s</span></div></div>
+      <div class="topic"><div class="topic-name">GitOps & Service Mesh</div><div class="topic-tags"><span class="tag">ArgoCD</span><span class="tag">Flux</span><span class="tag">Istio</span><span class="tag">Linkerd</span><span class="tag">mTLS</span><span class="tag">Traffic Management</span></div></div>
+    </div>
+  </div>
+
+  <!-- 9. CI/CD & DevOps -->
+  <div class="card theme-red">
+    <div class="card-header">
+      <div class="card-icon">🔁</div>
+      <div class="card-title">CI/CD & DevOps</div>
+      <div class="card-count">7 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">Git</div><div class="topic-tags"><span class="tag">init / clone / add / commit</span><span class="tag">push / pull</span><span class="tag">Branching & Merging</span><span class="tag">Rebasing</span><span class="tag">Cherry-pick</span><span class="tag">Stash & Tags</span><span class="tag">Conflict Resolution</span><span class="tag">git hooks</span></div></div>
+      <div class="topic"><div class="topic-name">GitHub / GitLab</div><div class="topic-tags"><span class="tag">Pull Requests</span><span class="tag">Code Reviews</span><span class="tag">Branch Protection</span><span class="tag">Issue Tracking</span></div></div>
+      <div class="topic"><div class="topic-name">GitHub Actions</div><div class="topic-tags"><span class="tag">Workflows & Jobs</span><span class="tag">Steps & Runners</span><span class="tag">Triggers & Secrets</span><span class="tag">Matrix Builds</span><span class="tag">Reusable Workflows</span><span class="tag">Cloud Deployments</span></div></div>
+      <div class="topic"><div class="topic-name">Jenkins</div><div class="topic-tags"><span class="tag">Jenkinsfile</span><span class="tag">Pipeline Stages</span><span class="tag">Agents & Plugins</span><span class="tag">Webhooks</span></div></div>
+      <div class="topic"><div class="topic-name">CI/CD Concepts</div><div class="topic-tags"><span class="tag">Continuous Integration</span><span class="tag">Continuous Delivery</span><span class="tag">Blue-Green Deployment</span><span class="tag">Canary Releases</span><span class="tag">Rollback Strategies</span></div></div>
+      <div class="topic"><div class="topic-name">Nginx</div><div class="topic-tags"><span class="tag">Reverse Proxy</span><span class="tag">Load Balancing</span><span class="tag">SSL Termination</span><span class="tag">Static File Serving</span><span class="tag">Rate Limiting</span></div></div>
+      <div class="topic"><div class="topic-name">Secrets Management</div><div class="topic-tags"><span class="tag">.env Best Practices</span><span class="tag">AWS Secrets Manager</span><span class="tag">HashiCorp Vault</span></div></div>
+    </div>
+  </div>
+
+  <!-- 10. Linux -->
+  <div class="card theme-yellow">
+    <div class="card-header">
+      <div class="card-icon">🐧</div>
+      <div class="card-title">Linux Basics</div>
+      <div class="card-count">9 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">File System</div><div class="topic-tags"><span class="tag">/, /etc, /var, /home, /opt, /tmp</span><span class="tag">File Hierarchy Standard</span></div></div>
+      <div class="topic"><div class="topic-name">Permissions</div><div class="topic-tags"><span class="tag">chmod</span><span class="tag">chown</span><span class="tag">chgrp</span><span class="tag">umask</span><span class="tag">Read/Write/Execute</span></div></div>
+      <div class="topic"><div class="topic-name">User Management</div><div class="topic-tags"><span class="tag">useradd</span><span class="tag">passwd</span><span class="tag">sudo</span><span class="tag">groups</span></div></div>
+      <div class="topic"><div class="topic-name">Process Management</div><div class="topic-tags"><span class="tag">ps</span><span class="tag">kill</span><span class="tag">top / htop</span><span class="tag">bg / fg</span><span class="tag">nohup</span></div></div>
+      <div class="topic"><div class="topic-name">Package Managers</div><div class="topic-tags"><span class="tag">apt (Debian/Ubuntu)</span><span class="tag">yum/dnf (RHEL/CentOS)</span></div></div>
+      <div class="topic"><div class="topic-name">Shell Scripting</div><div class="topic-tags"><span class="tag">Bash Scripts</span><span class="tag">Variables</span><span class="tag">Conditionals</span><span class="tag">Loops</span><span class="tag">Functions</span><span class="tag">Exit Codes</span></div></div>
+      <div class="topic"><div class="topic-name">SSH</div><div class="topic-tags"><span class="tag">keygen</span><span class="tag">authorized_keys</span><span class="tag">SSH Config</span><span class="tag">Tunneling</span><span class="tag">Jump Hosts</span></div></div>
+      <div class="topic"><div class="topic-name">Systemd Services</div><div class="topic-tags"><span class="tag">systemctl start/stop/enable</span><span class="tag">Writing .service Files</span><span class="tag">journalctl</span></div></div>
+      <div class="topic"><div class="topic-name">Terminal Tools</div><div class="topic-tags"><span class="tag">tmux</span><span class="tag">vim / nano</span><span class="tag">grep / awk / sed</span><span class="tag">find / curl / wget</span><span class="tag">jq</span><span class="tag">netstat / ss / ip</span></div></div>
+    </div>
+  </div>
+
+  <!-- 11. Data Analytics -->
+  <div class="card theme-teal">
+    <div class="card-header">
+      <div class="card-icon">📊</div>
+      <div class="card-title">Data Analytics</div>
+      <div class="card-count">14 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">Core Concepts</div><div class="topic-tags"><span class="tag">DA vs DS vs DE vs BI</span><span class="tag">Role Differences</span><span class="tag">Where They Overlap</span></div></div>
+      <div class="topic"><div class="topic-name">Excel / Google Sheets</div><div class="topic-tags"><span class="tag">Pivot Tables</span><span class="tag">VLOOKUP / XLOOKUP</span><span class="tag">Conditional Formatting</span><span class="tag">Data Validation</span><span class="tag">Macros</span><span class="tag">Array Formulas</span></div></div>
+      <div class="topic"><div class="topic-name">SQL for Analytics</div><div class="topic-tags"><span class="tag">SELECT / WHERE / GROUP BY</span><span class="tag">All JOINs</span><span class="tag">Subqueries & CTEs</span><span class="tag">Window Functions (ROW_NUMBER, RANK, LAG, LEAD)</span><span class="tag">PARTITION BY</span><span class="tag">CASE Statements</span><span class="tag">Date & String Functions</span></div></div>
+      <div class="topic"><div class="topic-name">Pandas (Analytics)</div><div class="topic-tags"><span class="tag">Data Cleaning</span><span class="tag">melt() / pivot()</span><span class="tag">Merging Datasets</span><span class="tag">Rolling Averages</span><span class="tag">Time Series Resampling</span></div></div>
+      <div class="topic"><div class="topic-name">Data Cleaning</div><div class="topic-tags"><span class="tag">Missing Values</span><span class="tag">Outlier Detection</span><span class="tag">Duplicates</span><span class="tag">Inconsistent Formatting</span><span class="tag">Type Corrections</span><span class="tag">String Normalization</span></div></div>
+      <div class="topic"><div class="topic-name">EDA</div><div class="topic-tags"><span class="tag">Univariate Analysis</span><span class="tag">Bivariate Analysis</span><span class="tag">Correlation Heatmaps</span><span class="tag">Distribution Plots</span><span class="tag">Box Plots</span><span class="tag">Pair Plots</span><span class="tag">Anomaly Detection</span></div></div>
+      <div class="topic"><div class="topic-name">Statistics for Analysts</div><div class="topic-tags"><span class="tag">Descriptive Stats</span><span class="tag">Percentiles / Skewness</span><span class="tag">A/B Testing</span><span class="tag">Hypothesis Testing</span><span class="tag">p-values</span><span class="tag">Confidence Intervals</span><span class="tag">t-tests / chi-square</span></div></div>
+      <div class="topic"><div class="topic-name">Data Visualization</div><div class="topic-tags"><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Plotly</span><span class="tag">Right Chart Types</span><span class="tag">Dashboard Principles</span><span class="tag">Storytelling with Data</span></div></div>
+      <div class="topic"><div class="topic-name">BI Tools</div><div class="topic-tags"><span class="tag">Power BI (DAX, Reports)</span><span class="tag">Tableau (LOD, Story Points)</span><span class="tag">Metabase</span><span class="tag">Apache Superset</span></div></div>
+      <div class="topic"><div class="topic-name">Business Metrics</div><div class="topic-tags"><span class="tag">KPIs</span><span class="tag">DAU/MAU</span><span class="tag">Churn Rate</span><span class="tag">LTV & CAC</span><span class="tag">Conversion Rate</span><span class="tag">Retention & Cohort Analysis</span></div></div>
+      <div class="topic"><div class="topic-name">Reporting & Storytelling</div><div class="topic-tags"><span class="tag">Insight Reports</span><span class="tag">Executive Summaries</span><span class="tag">Non-Technical Presentations</span></div></div>
+      <div class="topic"><div class="topic-name">Data Pipelines</div><div class="topic-tags"><span class="tag">ETL vs ELT</span><span class="tag">Data Warehouse vs Data Lake</span><span class="tag">dbt Basics</span><span class="tag">Airflow for Analysts</span></div></div>
+      <div class="topic"><div class="topic-name">Spreadsheet Automation</div><div class="topic-tags"><span class="tag">openpyxl</span><span class="tag">xlsxwriter</span><span class="tag">pandas to Excel</span><span class="tag">Google Sheets API</span></div></div>
+      <div class="topic"><div class="topic-name">Analytics Apps</div><div class="topic-tags"><span class="tag">Jupyter Notebooks</span><span class="tag">Google Colab</span><span class="tag">Streamlit</span><span class="tag">Gradio</span><span class="tag">nbconvert</span></div></div>
+    </div>
+  </div>
+
+  <!-- 12. Data Science & ML -->
+  <div class="card theme-pink">
+    <div class="card-header">
+      <div class="card-icon">📈</div>
+      <div class="card-title">Data Science & ML</div>
+      <div class="card-count">9 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">NumPy</div><div class="topic-tags"><span class="tag">Arrays</span><span class="tag">Broadcasting</span><span class="tag">Vectorized Operations</span><span class="tag">Linear Algebra Basics</span></div></div>
+      <div class="topic"><div class="topic-name">Scikit-learn</div><div class="topic-tags"><span class="tag">Preprocessing (Scaling, Encoding)</span><span class="tag">Train/Test Split</span><span class="tag">Cross-Validation</span><span class="tag">Pipelines</span><span class="tag">Regression</span><span class="tag">Classification</span><span class="tag">Clustering</span><span class="tag">Model Evaluation</span></div></div>
+      <div class="topic"><div class="topic-name">ML Concepts</div><div class="topic-tags"><span class="tag">Overfitting / Underfitting</span><span class="tag">Bias-Variance Tradeoff</span><span class="tag">Hyperparameter Tuning</span><span class="tag">Optuna / GridSearch</span><span class="tag">Feature Importance</span><span class="tag">PCA / t-SNE</span></div></div>
+      <div class="topic"><div class="topic-name">ML Algorithms</div><div class="topic-tags"><span class="tag">Linear & Ridge Regression</span><span class="tag">Logistic Regression</span><span class="tag">SVM</span><span class="tag">Decision Trees</span><span class="tag">Random Forest</span><span class="tag">XGBoost</span><span class="tag">K-Means</span><span class="tag">DBSCAN</span></div></div>
+      <div class="topic"><div class="topic-name">Deep Learning Basics</div><div class="topic-tags"><span class="tag">Neural Networks</span><span class="tag">Activation Functions</span><span class="tag">Loss Functions</span><span class="tag">Backpropagation</span><span class="tag">PyTorch / TensorFlow</span><span class="tag">CNNs</span><span class="tag">RNNs / LSTMs</span></div></div>
+      <div class="topic"><div class="topic-name">Feature Engineering</div><div class="topic-tags"><span class="tag">One-Hot / Label / Target Encoding</span><span class="tag">Feature Scaling</span><span class="tag">Binning</span><span class="tag">Interaction Features</span><span class="tag">SMOTE (Imbalanced Data)</span></div></div>
+      <div class="topic"><div class="topic-name">MLflow</div><div class="topic-tags"><span class="tag">Experiment Tracking</span><span class="tag">Model Registry</span><span class="tag">Artifact Logging</span><span class="tag">Model Serving</span></div></div>
+      <div class="topic"><div class="topic-name">Statistics for DS</div><div class="topic-tags"><span class="tag">Normal / Binomial / Poisson Distributions</span><span class="tag">Bayesian Basics</span><span class="tag">MLE / MAP</span></div></div>
+      <div class="topic"><div class="topic-name">Evaluation Metrics</div><div class="topic-tags"><span class="tag">Accuracy / Precision / Recall</span><span class="tag">F1 Score</span><span class="tag">ROC-AUC</span><span class="tag">Confusion Matrix</span><span class="tag">MSE / RMSE / MAE</span></div></div>
+    </div>
+  </div>
+
+  <!-- 13. Security -->
+  <div class="card theme-red">
+    <div class="card-header">
+      <div class="card-icon">🔐</div>
+      <div class="card-title">Security & Best Practices</div>
+      <div class="card-count">6 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">Authentication</div><div class="topic-tags"><span class="tag">JWT (Access/Refresh Tokens)</span><span class="tag">OAuth2 (Auth Code Flow, PKCE)</span><span class="tag">API Keys</span><span class="tag">Session-based Auth</span></div></div>
+      <div class="topic"><div class="topic-name">Authorization</div><div class="topic-tags"><span class="tag">RBAC</span><span class="tag">ABAC</span><span class="tag">Permission Systems</span><span class="tag">Django / FastAPI Auth</span></div></div>
+      <div class="topic"><div class="topic-name">HTTPS & SSL</div><div class="topic-tags"><span class="tag">TLS Handshake</span><span class="tag">Let's Encrypt</span><span class="tag">Certbot</span><span class="tag">Certificate Renewal</span></div></div>
+      <div class="topic"><div class="topic-name">OWASP Top 10</div><div class="topic-tags"><span class="tag">SQL Injection</span><span class="tag">XSS</span><span class="tag">CSRF</span><span class="tag">Broken Auth</span><span class="tag">Insecure Deserialization</span><span class="tag">Security Misconfiguration</span></div></div>
+      <div class="topic"><div class="topic-name">Rate Limiting</div><div class="topic-tags"><span class="tag">Token Bucket</span><span class="tag">Sliding Window</span><span class="tag">Django / FastAPI Throttling</span></div></div>
+      <div class="topic"><div class="topic-name">CORS</div><div class="topic-tags"><span class="tag">Origins</span><span class="tag">Preflight Requests</span><span class="tag">CORS Headers</span></div></div>
+    </div>
+  </div>
+
+  <!-- 14. Networking & System Design -->
+  <div class="card theme-lime">
+    <div class="card-header">
+      <div class="card-icon">🌐</div>
+      <div class="card-title">Networking & System Design</div>
+      <div class="card-count">6 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">Protocols</div><div class="topic-tags"><span class="tag">HTTP/1.1 vs HTTP/2</span><span class="tag">HTTPS</span><span class="tag">WebSocket</span><span class="tag">gRPC Basics</span><span class="tag">REST vs GraphQL vs tRPC</span></div></div>
+      <div class="topic"><div class="topic-name">DNS</div><div class="topic-tags"><span class="tag">A Records</span><span class="tag">CNAME</span><span class="tag">TTL</span><span class="tag">Domain Propagation</span><span class="tag">Custom Domains on Cloud</span></div></div>
+      <div class="topic"><div class="topic-name">Load Balancing</div><div class="topic-tags"><span class="tag">Round-Robin</span><span class="tag">Least Connections</span><span class="tag">Sticky Sessions</span><span class="tag">Health Checks</span></div></div>
+      <div class="topic"><div class="topic-name">Message Brokers</div><div class="topic-tags"><span class="tag">Kafka (Topics, Partitions, Consumer Groups)</span><span class="tag">RabbitMQ (Exchanges, Queues, Bindings)</span><span class="tag">Redis Pub/Sub</span></div></div>
+      <div class="topic"><div class="topic-name">System Design Concepts</div><div class="topic-tags"><span class="tag">Monolith vs Microservices</span><span class="tag">API Gateway</span><span class="tag">Service Discovery</span><span class="tag">Event-Driven Architecture</span><span class="tag">CQRS</span><span class="tag">CAP Theorem</span><span class="tag">Eventual Consistency</span></div></div>
+      <div class="topic"><div class="topic-name">SSH & Remote Management</div><div class="topic-tags"><span class="tag">Key Generation</span><span class="tag">authorized_keys</span><span class="tag">SSH Config</span><span class="tag">Port Forwarding</span><span class="tag">Jump Hosts</span></div></div>
+    </div>
+  </div>
+
+  <!-- 15. Tools -->
+  <div class="card theme-rose">
+    <div class="card-header">
+      <div class="card-icon">🛠️</div>
+      <div class="card-title">Tools & Productivity</div>
+      <div class="card-count">5 subjects</div>
+    </div>
+    <div class="card-body">
+      <div class="topic"><div class="topic-name">VS Code</div><div class="topic-tags"><span class="tag">Extensions (Pylance, Ruff, Docker, GitLens)</span><span class="tag">Keyboard Shortcuts</span><span class="tag">Debugging</span><span class="tag">Devcontainers</span><span class="tag">REST Client</span></div></div>
+      <div class="topic"><div class="topic-name">Postman / Insomnia</div><div class="topic-tags"><span class="tag">Collections & Environments</span><span class="tag">Pre-request Scripts</span><span class="tag">Automated Tests</span><span class="tag">Mock Servers</span></div></div>
+      <div class="topic"><div class="topic-name">Terminal Productivity</div><div class="topic-tags"><span class="tag">tmux (Sessions, Windows, Panes)</span><span class="tag">vim / nano</span><span class="tag">grep / awk / sed / find</span><span class="tag">curl / wget / jq</span></div></div>
+      <div class="topic"><div class="topic-name">Documentation</div><div class="topic-tags"><span class="tag">Markdown</span><span class="tag">Notion / Confluence</span><span class="tag">Good READMEs</span><span class="tag">OpenAPI / Swagger Docs</span></div></div>
+      <div class="topic"><div class="topic-name">AI Coding Assistants</div><div class="topic-tags"><span class="tag">GitHub Copilot</span><span class="tag">Cursor</span><span class="tag">Claude</span><span class="tag">Effective Code Prompting</span></div></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="footer">
+  Built for the modern <span>AI + Backend + DevOps</span> Engineer &nbsp;·&nbsp; 15 Domains &nbsp;·&nbsp; 80+ Subjects &nbsp;·&nbsp; 400+ Topics
+</div>
+
+</body>
+</html>
